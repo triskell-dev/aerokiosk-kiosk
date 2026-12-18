@@ -513,6 +513,8 @@
       "placementInterleaved": "Abwechselnd mit Wetter",
       "placementOnly": "Nur Club-Inhalte",
       "defaultDuration": "Standard-Anzeigedauer (s)",
+      "fleetEvery": "Flottenbildschirm einfügen — alle N Folien (0 = nur einmal)",
+      "fleetEveryHint": "Nur im Modus „Nur Club-Inhalte“.",
       "localAccess": "Zugang Admin-Oberfläche",
       "adminHint": "Öffnen Sie diese Adresse von einem Gerät im selben WLAN-Netzwerk wie der Kiosk.",
       "contentHint": "Die Inhaltsverwaltung (Slides, Flash-Info, Flash-Urgent) erfolgt über die Web-Admin-Oberfläche.",

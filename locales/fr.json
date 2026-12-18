@@ -514,6 +514,8 @@
       "placementInterleaved": "Intercalé avec la météo",
       "placementOnly": "Contenu club uniquement",
       "defaultDuration": "Durée par défaut des slides (s)",
+      "fleetEvery": "Écran flotte intercalé — tous les N slides (0 = une seule fois)",
+      "fleetEveryHint": "Uniquement en mode « Contenu club uniquement ».",
       "localAccess": "Accès interface admin",
       "adminHint": "Ouvrez cette adresse depuis un appareil connecté au même réseau WiFi que le kiosque.",
       "contentHint": "La gestion du contenu (slides, flash info, flash urgent) se fait via l'interface web admin.",

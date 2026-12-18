@@ -332,6 +332,7 @@ function initSettingsEvents() {
 
   // Affichage club — toggles + slider
   bindSlider('sClubDuration', 'sClubDurationVal');
+  bindSlider('sClubFleetEvery', 'sClubFleetEveryVal');
   document.getElementById('sClubServerEnabled').addEventListener('change', () => {
     updateClubDisplayVisibility();
     updateClubAdminUrl();
@@ -1556,6 +1557,7 @@ async function populateClubDisplay() {
   document.getElementById('sClubServerPort').value = cd.serverPort || 3000;
   document.getElementById('sClubPlacement').value = cd.placement || 'interleaved';
   setSlider('sClubDuration', 'sClubDurationVal', cd.defaultDuration || 15);
+  setSlider('sClubFleetEvery', 'sClubFleetEveryVal', cd.fleetEvery || 0);
 
   // Visibilité des sous-groupes
   updateClubDisplayVisibility();
@@ -2322,6 +2324,7 @@ async function saveSettings() {
   c.clubDisplay.serverPort = parseInt(document.getElementById('sClubServerPort').value) || 3000;
   c.clubDisplay.placement = document.getElementById('sClubPlacement').value;
   c.clubDisplay.defaultDuration = parseInt(document.getElementById('sClubDuration').value) || 15;
+  c.clubDisplay.fleetEvery = parseInt(document.getElementById('sClubFleetEvery').value) || 0;
 
   // Flotte
   if (!c.fleet) c.fleet = {};

@@ -1559,20 +1559,22 @@ async function loadConfig() {
     mapCenter[0] + (CFG.maps.offsetLat || 0),
     mapCenter[1] + (CFG.maps.offsetLon || 0)
   ];
+  // Clé CARTO gérée par Triskell : sans elle, CARTO renvoie des tuiles « API KEY REQUIRED »
+  const CARTO_KEY = 'cb1_5s99_1_d1ec81d738bf7b6f87c8fdcc';
   window.BASEMAPS = {
     dark: {
-      tiles: ['https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png'],
-      labels: 'https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png',
+      tiles: ['https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png?key=' + CARTO_KEY],
+      labels: 'https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png?key=' + CARTO_KEY,
       opts: { subdomains: 'abcd', maxZoom: 18 },
       attribution: '&copy; <a href="https://openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>'
     },
     darkdetail: {
-      tiles: ['https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'],
+      tiles: ['https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=' + CARTO_KEY],
       opts: { subdomains: 'abcd', maxZoom: 18, className: 'basemap-invert' },
       attribution: '&copy; <a href="https://openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>'
     },
     voyager: {
-      tiles: ['https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'],
+      tiles: ['https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=' + CARTO_KEY],
       opts: { subdomains: 'abcd', maxZoom: 18, className: 'basemap-dim' },
       attribution: '&copy; <a href="https://openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>'
     },
@@ -3034,7 +3036,19 @@ function buildMapSlots(isNight) {
   // Assembler selon le placement
   const placement = clubCfg.placement || 'after';
   if (placement === 'only' && clubSlotsArr.length > 0) {
-    rotationSlots = [...planningSlot, ...fleetSlot, ...clubSlotsArr];
+    const fleetEvery = parseInt(clubCfg.fleetEvery) || 0;
+    if (fleetEvery >= 1 && fleetSlot.length > 0) {
+      // Écran flotte intercalé tous les N slides club (et non plus une seule fois)
+      rotationSlots = [...planningSlot];
+      clubSlotsArr.forEach((c, i) => {
+        rotationSlots.push(c);
+        if ((i + 1) % fleetEvery === 0 && i < clubSlotsArr.length - 1) {
+          rotationSlots.push(fleetSlot[0]);
+        }
+      });
+    } else {
+      rotationSlots = [...planningSlot, ...fleetSlot, ...clubSlotsArr];
+    }
   } else if (placement === 'interleaved' && clubSlotsArr.length > 0) {
     rotationSlots = [];
     const maxLen = Math.max(weatherSlots.length, clubSlotsArr.length);

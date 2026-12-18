@@ -513,6 +513,8 @@
       "placementInterleaved": "Interleaved with weather",
       "placementOnly": "Club content only",
       "defaultDuration": "Default slide duration (s)",
+      "fleetEvery": "Interleave fleet screen — every N slides (0 = once only)",
+      "fleetEveryHint": "Only in “Club content only” mode.",
       "localAccess": "Admin interface access",
       "adminHint": "Open this address from a device connected to the same WiFi network as the kiosk.",
       "contentHint": "Content management (slides, flash info, flash urgent) is done via the web admin interface.",

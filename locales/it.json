@@ -513,6 +513,8 @@
       "placementInterleaved": "Alternato con il meteo",
       "placementOnly": "Solo contenuto club",
       "defaultDuration": "Durata predefinita slide (s)",
+      "fleetEvery": "Schermata flotta intercalata — ogni N slide (0 = una sola volta)",
+      "fleetEveryHint": "Solo in modalità « Solo contenuto club ».",
       "localAccess": "Accesso interfaccia admin",
       "adminHint": "Aprire questo indirizzo da un dispositivo connesso alla stessa rete WiFi del kiosk.",
       "contentHint": "La gestione dei contenuti (slide, flash info, flash urgente) avviene tramite l'interfaccia web admin.",
